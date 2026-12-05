@@ -58,19 +58,28 @@ export default function Requests() {
 
       if (updateError) throw updateError;
 
-      await sendEmail(
-        user.email,
-        "Cadastro Aprovado (Recicle++)",
-        getAccessAcceptHtml(
-          "http://localhost:3000/sign",
-          user.name,
-          user.email,
-          "Recicle++ (Donor)",
-        ),
-      );
-
       setRequests((prev) => prev.filter((req) => req.id !== user.id));
       setSuccess({ code: 200, message: "Cadastro aprovado com sucesso!" });
+
+      try {
+        await sendEmail(
+          user.email,
+          "Cadastro Aprovado (Recicle++)",
+          getAccessAcceptHtml(
+            "http://localhost:3000/sign",
+            user.name,
+            user.email,
+            "Recicle++ (Donor)",
+          ),
+        );
+      } catch (emailError) {
+        console.error("Erro ao enviar e-mail de aprovação:", emailError);
+        setSuccess(false);
+        setError({
+          code: "Erro",
+          message: "Cadastro aprovado, mas o e-mail não foi enviado.",
+        });
+      }
     } catch (err) {
       console.error("Erro ao aprovar:", err);
       setError({
