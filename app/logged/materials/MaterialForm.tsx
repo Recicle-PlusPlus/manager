@@ -6,6 +6,7 @@ import { supabase } from "../../../config/supabaseClient";
 export type MaterialFormValues = {
   id?: string;
   name: string;
+  description: string;
   collectorPoints: number;
   donorPoints: number;
 };
@@ -27,6 +28,7 @@ export default function MaterialForm({
     defaultValues: {
       id: "",
       name: "",
+      description: "",
       collectorPoints: 0,
       donorPoints: 0,
       ...initialValues,
@@ -41,6 +43,7 @@ export default function MaterialForm({
       .from("materials")
       .update({
         name: data.name,
+        description: data.description.trim() || null,
         points_for_collector: Number(data.collectorPoints),
         points_for_donor: Number(data.donorPoints),
       })
@@ -52,6 +55,7 @@ export default function MaterialForm({
   async function createMaterial(data: MaterialFormValues) {
     const { error } = await supabase.from("materials").insert({
       name: data.name,
+      description: data.description.trim() || null,
       points_for_collector: Number(data.collectorPoints),
       points_for_donor: Number(data.donorPoints),
       active: true,
@@ -146,6 +150,25 @@ export default function MaterialForm({
               {errors.name.message}
             </span>
           )}
+        </div>
+
+        <div style={{ marginBottom: 16 }}>
+          <label htmlFor="material-description" style={{ display: "block", marginBottom: 6, fontWeight: 500 }}>
+            Detalhes do Material (opcional)
+          </label>
+          <textarea
+            id="material-description"
+            {...register("description")}
+            placeholder="Ex: Aceitamos embalagens limpas e secas. Não incluir materiais contaminados."
+            rows={4}
+            style={{
+              width: "100%",
+              padding: "10px",
+              borderRadius: "6px",
+              border: "1px solid #ced4da",
+              resize: "vertical",
+            }}
+          />
         </div>
 
         <div style={{ marginBottom: 16 }}>

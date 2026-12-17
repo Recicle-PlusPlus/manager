@@ -16,11 +16,12 @@ export default function MaterialList({ materials, setEditingMaterial }) {
 
   return (
     <TableContainer component={Paper} sx={{ boxShadow: 0, borderRadius: 2, mt: 2 }}>
-      <Table sx={{ minWidth: 650 }} aria-label="materials table">
+      <Table sx={{ minWidth: 850 }} aria-label="materials table">
         <TableHead>
           <TableRow>
             <TableCell align="center"><b>ID</b></TableCell>
             <TableCell align="center"><b>Nome</b></TableCell>
+            <TableCell><b>Detalhes</b></TableCell>
             <TableCell align="center"><b>Pontos Coletor (kg)</b></TableCell>
             <TableCell align="center"><b>Pontos Doador (kg)</b></TableCell>
             <TableCell align="center"><b>Status</b></TableCell>
@@ -36,6 +37,9 @@ export default function MaterialList({ materials, setEditingMaterial }) {
               <TableCell align="center" sx={{ verticalAlign: 'middle' }}>{material.id}</TableCell>
               <TableCell align="center" sx={{ verticalAlign: 'middle', fontWeight: 600 }}>
                 {material.name}
+              </TableCell>
+              <TableCell sx={{ verticalAlign: 'middle', maxWidth: 320, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>
+                {material.description || '—'}
               </TableCell>
               <TableCell align="center" sx={{ verticalAlign: 'middle' }}>
                 {material.collectorPoints} pontos

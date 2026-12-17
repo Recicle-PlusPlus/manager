@@ -28,6 +28,7 @@ export default function MaterialListContainer({ reload }) {
           const items = data.map((item) => ({
             id: item.id,
             name: item.name || "",
+            description: item.description || "",
             collectorPoints: item.points_for_collector || 0,
             donorPoints: item.points_for_donor || 0,
             active: item.active ?? true,
