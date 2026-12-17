@@ -21,7 +21,7 @@ export default function MaterialList({ materials, setEditingMaterial }) {
           <TableRow>
             <TableCell align="center"><b>ID</b></TableCell>
             <TableCell align="center"><b>Nome</b></TableCell>
-            <TableCell><b>Detalhamento</b></TableCell>
+            <TableCell><b>Detalhes</b></TableCell>
             <TableCell align="center"><b>Pontos Coletor (kg)</b></TableCell>
             <TableCell align="center"><b>Pontos Doador (kg)</b></TableCell>
             <TableCell align="center"><b>Status</b></TableCell>

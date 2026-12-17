@@ -12,7 +12,7 @@ export default function MaterialsPage() {
       <Box sx={{ mb: 3 }}>
         <h1 style={{ fontSize: 28, fontWeight: 600, marginBottom: 8 }}>Gerenciar Materiais</h1>
         <p style={{ color: '#666', fontSize: 14 }}>
-          Configure os pontos de cada material e o detalhamento exibido ao doador no cadastro de coleta.
+          Configure os pontos de cada material e os detalhes exibidos ao doador no cadastro de coleta.
         </p>
       </Box>
 

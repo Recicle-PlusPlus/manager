@@ -154,7 +154,7 @@ export default function MaterialForm({
 
         <div style={{ marginBottom: 16 }}>
           <label htmlFor="material-description" style={{ display: "block", marginBottom: 6, fontWeight: 500 }}>
-            Detalhamento do Material (opcional)
+            Detalhes do Material (opcional)
           </label>
           <textarea
             id="material-description"
